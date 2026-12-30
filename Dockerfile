@@ -1,6 +1,7 @@
 # The demo itself needs only Python, so this image is small and builds in seconds.
 FROM python:3.12-slim AS demo
 WORKDIR /app
+ENV PYTHONUNBUFFERED=1
 COPY demo.py ./
 COPY web ./web
 EXPOSE 8000
