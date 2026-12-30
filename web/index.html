@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Push the Robot</title>
+<meta name="description" content="Two robots, same brain size, same training time. One trained in a perfect simulation, one in a messy simulation. Push them and see which one stays up.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2713%27 fill=%27%23e2560c%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Push the robot</h1>
+  <p id="line">Two robots, same training time. One trained in a perfect simulation, one in a messy simulation. Push them.</p>
+</header>
+
+<main id="stage">
+  <canvas id="view" aria-label="Two balancing robots side by side"></canvas>
+  <section class="lane" data-lane="perfect">
+    <h2>Trained in a <b>perfect</b> world</h2>
+    <p class="tally">Pushes survived <span class="ups">0</span>, falls <span class="downs">0</span></p>
+  </section>
+  <section class="lane" data-lane="messy">
+    <h2>Trained in a <b>messy</b> world</h2>
+    <p class="tally">Pushes survived <span class="ups">0</span>, falls <span class="downs">0</span></p>
+  </section>
+  <p id="loading">Loading the physics engine</p>
+</main>
+
+<footer>
+  <div class="days" role="group" aria-label="Pick a day">
+    <button data-day="calm">Lab day</button>
+    <button data-day="wet">Wet floor</button>
+    <button data-day="worst">Worst day</button>
+  </div>
+  <div class="dials">
+    <label>Parcel <output id="o-load"></output><input id="load" type="range" min="0" max="4" step="0.5"></label>
+    <label>Grip <output id="o-grip"></output><input id="grip" type="range" min="20" max="100" step="5"></label>
+    <label>Motors <output id="o-motor"></output><input id="motor" type="range" min="50" max="100" step="5"></label>
+    <label>Delay <output id="o-delay"></output><input id="delay" type="range" min="0" max="4" step="1"></label>
+    <label>Push size <output id="o-push"></output><input id="push" type="range" min="1" max="6" step="0.5"></label>
+  </div>
+  <div class="act">
+    <button id="shove">Push both</button>
+    <button id="reset" class="quiet">Start over</button>
+  </div>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

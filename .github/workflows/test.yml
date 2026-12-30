@@ -1,0 +1,21 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: pip install mujoco==4.2.0 numpy pytest torch --extra-index-url https://download.pytorch.org/whl/cpu
+      - run: python demo.py --check
+      - run: python -m pytest -q
+      - run: node --test tests/parity.test.mjs
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up -d --build
+      - run: sleep 3 && curl -fs http://localhost:8000 | grep -q "Push the robot"
