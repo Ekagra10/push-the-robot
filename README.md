@@ -77,4 +77,4 @@ node --test tests/parity.test.mjs
 
 ## Credits
 
-Built by Ekagra Garg. Claude assisted with the code. Physics by [MuJoCo](https://github.com/google-deepmind/mujoco) (Apache 2.0), graphics by [three.js](https://github.com/mrdoob/three.js) (MIT). My code is under the MIT license.
+Built by Ekagra Garg. Physics by [MuJoCo](https://github.com/google-deepmind/mujoco) (Apache 2.0), graphics by [three.js](https://github.com/mrdoob/three.js) (MIT). My code is under the MIT license.
