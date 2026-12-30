@@ -35,7 +35,7 @@ def main():
     p.add_argument("--seconds", type=float, default=10)
     p.add_argument("--seed", type=int, default=0)
     a = p.parse_args()
-    wp.config.quiet = True
+    wp.config.log_level = wp.LOG_WARNING      # hide the long compile messages
     n, rng = a.robots, np.random.default_rng(a.seed)
     policy = JsonPolicy(f"web/assets/{a.brain}.json")
 

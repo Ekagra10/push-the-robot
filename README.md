@@ -57,7 +57,7 @@ That is all. It needs Python 3.9 or newer and nothing else. It checks the comput
 2. **Training.** `train/ppo.py` trains a small neural network with PPO, a standard reinforcement learning method, for 3 million steps. That took about 8 minutes on two CPU cores.
 3. **The mess.** `messy_world` in `train/env.py` draws a new world for every practice run. This is called domain randomization.
 4. **The browser.** `web/pip.js` runs the same robot and the same network in JavaScript. A test replays Python runs in the browser code. Over 3 seconds the two stay within a hundredth of a micrometre.
-5. **The crowd.** `gpu/crowd.py` runs the same robot on [MuJoCo Warp](https://github.com/google-deepmind/mujoco_warp), built on NVIDIA Warp, with every copy in a different world. It agrees with the normal simulator: 99% of the messy robots and 36% of the perfect ones were still standing (128 robots, CPU). [Run it on a free GPU in Colab](https://colab.research.google.com/github/Ekagra10/push-the-robot/blob/main/gpu/crowd_on_gpu.ipynb).
+5. **The crowd.** `gpu/crowd.py` runs the same robot on [MuJoCo Warp](https://github.com/google-deepmind/mujoco_warp), built on NVIDIA Warp, with every copy in a different world. On a free Tesla T4 it ran 4,096 robots at 2.1 million steps per second. 98% of the messy robots stayed up and 30% of the perfect ones, close to the table above. [Numbers](results/gpu_t4.md). [Run it on a free GPU in Colab](https://colab.research.google.com/github/Ekagra10/push-the-robot/blob/main/gpu/crowd_on_gpu.ipynb).
 
 ## Limits
 
