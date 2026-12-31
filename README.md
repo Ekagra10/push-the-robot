@@ -6,7 +6,7 @@
 
 Two robots have the same brain size, the same rewards and the same amount of training. One trained in a perfect simulation. The other trained in a messy one, where the floor grip, the parcel, the motors and the signal delay kept changing. Visitors push both and see which one stays up.
 
-**Play it:** download this repository and run `python demo.py`. Nothing else to install.
+**Play it:** https://ekagra10.github.io/push-the-robot
 
 Everything runs live in the browser with the real MuJoCo physics engine. It works offline, because event Wi-Fi does not.
 
